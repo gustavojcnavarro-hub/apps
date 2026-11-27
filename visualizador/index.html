@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2A1A10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Planta">
+<title>Planta empanadas</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+html,body{margin:0;height:100%;background:#2A1A10;color:#F7EBDB;font:15px system-ui,sans-serif;overflow:hidden}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#F7F3EC}
+#aviso{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
+#aviso img{width:96px;height:96px;border-radius:22px}
+#aviso button{font:600 16px system-ui;padding:12px 22px;border-radius:12px;border:0;background:#E3A23B;color:#2A1A10}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div id="aviso"><img src="icon-192.png" alt=""><div id="msg">Cargando…</div><button id="re" class="hide">Reintentar</button></div>
+<iframe id="app" class="hide" title="Planta empanadas" allow="clipboard-write"></iframe>
+<script>
+const URL_APP = 'https://script.google.com/macros/s/AKfycbzxycrEywY-XyLDiUUGFp249Cy60NZL_MJqGpwCD1BSGx-AjxJnS50zdZZH7dnJe8QO/exec';
+const f = document.getElementById('app'), av = document.getElementById('aviso'), msg = document.getElementById('msg'), re = document.getElementById('re');
+function abrir() {
+  if (!navigator.onLine) { msg.textContent = 'Sin conexión a internet.'; re.classList.remove('hide'); return; }
+  msg.textContent = 'Cargando…'; re.classList.add('hide');
+  f.onload = () => { av.classList.add('hide'); f.classList.remove('hide'); };
+  f.src = URL_APP + (URL_APP.includes('?') ? '&' : '?') + 't=' + Date.now();
+}
+re.addEventListener('click', abrir);
+window.addEventListener('online', () => { if (f.classList.contains('hide')) abrir(); });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+abrir();
+</script>
+</body>
+</html>
